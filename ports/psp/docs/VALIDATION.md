@@ -7,9 +7,9 @@
 | Workspace/repository state | Passed | Existing project working tree used |
 | Source structure | Implemented | UI, raw input, mode mapping, parser, and audio split into dedicated modules |
 | Host parser/input/mode tests | Passed | `./tests/run-host-tests.sh`: four sample circles, mocked analog/R-click, Mania 4B/5B/6B/8B, Taiko Don/Kai, and Catch direction |
-| PSPDEV local setup | In progress | ARM64 host uses the official PSPDEV source bootstrap; source tree is still compiling and `psp-config` is not yet installed |
-| PSP compilation / EBOOT | Not run | Requires PSPDEV bootstrap completion; not reported as complete |
-| PPSSPP / PSP runtime test | Not run | No generated executable or emulator test |
+| PSPDEV local setup | Passed | Official PSPDEV source build completed on ARM64; `psp-config`, PSPSDK headers, and `lib/build.mak` are present under `.tools/pspdev` |
+| PSP compilation / EBOOT | Passed | `make clean && make` completed; `EBOOT.PBP` and MIPS Allegrex `osu-psp.elf` generated |
+| PPSSPP / PSP runtime test | Not run | PPSSPP is not installed in this environment; no emulator or real-device run was performed |
 
 ## Implemented source behavior
 
@@ -23,7 +23,7 @@
 
 ## Known prototype limitations
 
-- SDK API compatibility and VRAM buffer behavior still require compilation and PPSSPP testing.
+- SDK compile compatibility passed; GU buffer behavior and controller feel still require PPSSPP or real-device testing.
 - UI draws glyph pixels as individual GU rectangles; no atlas or batching optimization yet.
 - Placeholder pages do not implement settings, song selection, or game logic. The `.osu` parser remains standard-mode circles only and rejects non-standard modes; Mania/Taiko/Catch beatmap objects are not parsed.
 - Audio output/parser modules are not connected to an actual chart-selection/gameplay flow; MP3/OGG decode and resampling are absent.

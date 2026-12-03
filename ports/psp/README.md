@@ -40,7 +40,7 @@ make
 
 The setup script downloads the official Ubuntu x86_64 release where applicable. On ARM64 it clones the official PSPDEV build bootstrap, runs its dependency installer, and builds into the local project prefix. That source-build route may install host packages and requires `sudo`; the PSPDEV build itself can take considerably longer than downloading a prebuilt archive. Set `PSPDEV=/absolute/path/to/pspdev` to use another local installation.
 
-Expected build artifact is `EBOOT.PBP`. A PSPDEV compile and PPSSPP run must still be completed before calling the homebrew executable verified.
+The PSPDEV compile and packaging step have completed; the generated artifact is `EBOOT.PBP`. PPSSPP and real PSP runtime testing have not been performed, so the executable is build-verified but not runtime-verified.
 
 ## Project layout
 
