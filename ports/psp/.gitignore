@@ -1,0 +1,6 @@
+.tools/
+EBOOT.PBP
+*.elf
+*.prx
+*.o
+*.map
