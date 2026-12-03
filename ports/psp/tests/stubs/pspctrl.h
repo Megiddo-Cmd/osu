@@ -9,6 +9,9 @@
 #define PSP_CTRL_START 0x000008u
 #define PSP_CTRL_CIRCLE 0x002000u
 #define PSP_CTRL_CROSS 0x004000u
+#define PSP_CTRL_SQUARE 0x008000u
+#define PSP_CTRL_TRIANGLE 0x010000u
+#define PSP_CTRL_LTRIGGER 0x020000u
 
 typedef struct {
     unsigned int Buttons;

@@ -11,13 +11,14 @@ The current screen is still a menu and input smoke test. Beatmap parsing and aud
 ## Controls
 
 - Main menu: D-pad or left analog stick moves the selection; Cross confirms; Circle returns; Start exits.
-- osu! input-test page: left analog stick moves the on-screen pointer over the full 480×272 range; R trigger emits `INPUT_CLICK` on press and remains set in `held` while held. This is only an input test, not hit-object gameplay.
+- Standard osu! input-test page: left analog stick moves the on-screen pointer over the full 480×272 range; R trigger emits `INPUT_CLICK` on press and remains set in `held` while held.
+- Mode-input prototype page: Up/Down switches between Mania, Taiko, and Catch; in Mania, Left/Right cycles 4B/5B/6B/8B. Mania follows DJMAX Portable-style lane ordering; Taiko maps D-pad Left/Circle to Don and L/R to Kai; Catch uses analog horizontal or D-pad Left/Right. These are input/layout demonstrations, not mode gameplay.
 
 ## Lightweight `.osu` parser
 
 `src/beatmap.c` parses the current sample's v14-style sections into a caller-owned fixed-size `Beatmap` object. It reads standard mode (Mode 0), title, artist, audio filename, CircleSize, OverallDifficulty, the first valid timing-point beat length, and up to 2048 hit circles. Lines are bounded to 511 characters. Unsupported slider/spinner/object types are skipped and counted. Non-standard modes and object overflow are rejected. No previous parser existed in this port before this module; the parser follows the existing `assets/maps/Example.osu` layout rather than wrapping the original C# parser.
 
-Run the host-side parser and controller tests with:
+Run the host-side parser, controller, and mode-mapping tests with:
 
 ```sh
 ./tests/run-host-tests.sh
@@ -44,12 +45,13 @@ Expected build artifact is `EBOOT.PBP`. A PSPDEV compile and PPSSPP run must sti
 ## Project layout
 
 - `src/main.c`: menu, page state and application loop.
-- `src/psp_ui.c`, `src/psp_ui.h`: GU renderer, 5×7 font and pointer indicator.
+- `src/psp_ui.c`, `src/psp_ui.h`: GU renderer, 5×7 font, pointer indicator, and mode-input layouts.
 - `src/psp_input.c`, `src/psp_input.h`: D-pad, analog pointer and R-click input.
+- `src/mode_input.c`, `src/mode_input.h`: Mania, Taiko, and Catch button translation, tested by `tests/test_mode_input.c`.
 - `src/beatmap.c`, `src/beatmap.h`: fixed-capacity standard-mode parser.
 - `src/audio_sync.c`, `src/audio_sync.h`: WAV stream output and chart clock.
 - `assets/maps/`: original chart fixture.
-- `tests/`: host parser test.
+- `tests/`: host parser, input, and mode-mapping tests.
 - `tools/setup-pspdev.sh`: ignored-local PSPDEV installation/bootstrap helper.
 
 ## Licensing and resources

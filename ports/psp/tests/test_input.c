@@ -47,6 +47,15 @@ int main(void)
     assert(frame.pointer_x == 479 && frame.pointer_y == 0);
     assert((frame.pressed & INPUT_RIGHT) != 0);
     assert((frame.pressed & INPUT_UP) != 0);
-    puts("PASS: analog pointer mapping and R-trigger click semantics.");
+    mock_pad.Buttons = 0;
+    (void)psp_input_poll();
+    mock_pad.Buttons = PSP_CTRL_CIRCLE | PSP_CTRL_SQUARE | PSP_CTRL_TRIANGLE |
+                       PSP_CTRL_LTRIGGER | PSP_CTRL_RTRIGGER | PSP_CTRL_LEFT;
+    frame = psp_input_poll();
+    assert((frame.held & (INPUT_BACK | INPUT_SQUARE | INPUT_TRIANGLE |
+                          INPUT_LTRIGGER | INPUT_CLICK | INPUT_LEFT)) ==
+                         (INPUT_BACK | INPUT_SQUARE | INPUT_TRIANGLE |
+                          INPUT_LTRIGGER | INPUT_CLICK | INPUT_LEFT));
+    puts("PASS: analog pointer, face/shoulder/D-pad sampling, and R-click semantics.");
     return 0;
 }

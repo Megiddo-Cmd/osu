@@ -1,5 +1,5 @@
 TARGET = osu-psp
-OBJS = src/main.o src/psp_ui.o src/psp_input.o src/beatmap.o src/audio_sync.o
+OBJS = src/main.o src/psp_ui.o src/psp_input.o src/mode_input.o src/beatmap.o src/audio_sync.o
 INCDIR =
 CFLAGS = -O2 -G0 -Wall -Wextra -std=c99
 CXXFLAGS = $(CFLAGS)

@@ -2,6 +2,7 @@
 #include <pspgu.h>
 #include <pspkernel.h>
 #include <string.h>
+#include "mode_input.h"
 #include "psp_ui.h"
 
 #define SCREEN_W 480
@@ -131,7 +132,7 @@ void psp_ui_end_frame(void)
 
 void psp_ui_menu(int selected, const char *message)
 {
-    static const char *items[] = {"PLAY", "SONG SELECT", "SETTINGS", "CREDITS", "EXIT"};
+    static const char *items[] = {"PLAY", "SONG SELECT", "MODE INPUTS", "SETTINGS", "EXIT"};
     int i;
     draw_rect(0, 0, SCREEN_W, 42, C_PANEL);
     draw_text(18, 13, "OSU PSP EDITION", 2, C_TEXT);
@@ -178,4 +179,44 @@ void psp_ui_pointer(int x, int y, int pressed)
     draw_rect(x - 7, y, 15, 1, color);
     draw_rect(x, y - 7, 1, 15, color);
     draw_rect(x - 2, y - 2, 5, 5, pressed ? C_TEXT : C_PANEL2);
+}
+
+void psp_ui_mode_demo(const char *title, int mode, int mania_keys,
+                      unsigned int mania_lanes, unsigned int taiko_hits,
+                      int catch_direction)
+{
+    int i;
+    draw_rect(0, 0, SCREEN_W, 42, C_PANEL);
+    draw_text(18, 13, title ? title : "MODE INPUT TEST", 2, C_TEXT);
+    draw_rect(22, 64, 436, 150, C_PANEL);
+    if (mode == OSU_MODE_MANIA) {
+        int width = 340 / mania_keys;
+        int left = (SCREEN_W - width * mania_keys) / 2;
+        for (i = 0; i < mania_keys; ++i) {
+            unsigned int color = (mania_lanes & (1u << i)) ? C_ACCENT : C_PANEL2;
+            draw_rect(left + i * width + 2, 94, width - 4, 91, color);
+            draw_text(left + i * width + width / 2 - 2, 194, "X", 1, C_TEXT);
+        }
+        draw_text(38, 76, "DJMAX-STYLE LANES - LEFT/RIGHT CHANGE KEYS", 1, C_MUTED);
+    } else if (mode == OSU_MODE_TAIKO) {
+        draw_rect(76, 101, 145, 78,
+                  (taiko_hits & TAIKO_HIT_DON) ? 0xffe46a64u : C_PANEL2);
+        draw_rect(259, 101, 145, 78,
+                  (taiko_hits & TAIKO_HIT_KAT) ? 0xff67aee8u : C_PANEL2);
+        draw_text(130, 132, "DON", 2, C_TEXT);
+        draw_text(311, 132, "KAI", 2, C_TEXT);
+        draw_text(67, 190, "LEFT / O", 1, C_MUTED);
+        draw_text(280, 190, "L / R", 1, C_MUTED);
+    } else if (mode == OSU_MODE_CATCH) {
+        int catcher_x = 218 + catch_direction * 70;
+        draw_rect(76, 128, 328, 5, C_MUTED);
+        draw_rect(catcher_x, 103, 44, 25, C_ACCENT);
+        draw_text(91, 151, "LEFT STICK OR D-PAD LEFT / RIGHT", 1, C_TEXT);
+        draw_text(191, 181, catch_direction < 0 ? "MOVING LEFT" :
+                  catch_direction > 0 ? "MOVING RIGHT" : "NEUTRAL", 1, C_ACCENT);
+    } else {
+        draw_text(38, 111, "STANDARD OSU: LEFT STICK MOVE", 1, C_TEXT);
+        draw_text(38, 143, "R TRIGGER CLICK", 1, C_ACCENT);
+    }
+    draw_text(20, 246, "UP/DOWN MODE   LEFT/RIGHT KEYS   START BACK", 1, C_MUTED);
 }
