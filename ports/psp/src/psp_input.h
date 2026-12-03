@@ -12,6 +12,7 @@
 #define INPUT_LTRIGGER  0x0100u
 #define INPUT_SQUARE    0x0200u
 #define INPUT_TRIANGLE  0x0400u
+#define INPUT_SELECT    0x0800u
 
 #define PSP_POINTER_W 480
 #define PSP_POINTER_H 272

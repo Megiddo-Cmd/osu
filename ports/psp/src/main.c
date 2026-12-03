@@ -41,10 +41,8 @@ int main(void)
         } else if (current_page == 3) {
             if (input.pressed & INPUT_START) current_page = 0;
             if (mode_test_mode == OSU_MODE_MANIA) {
-                if (input.pressed & INPUT_LEFT)
+                if (input.pressed & INPUT_SELECT)
                     mania_keys = mania_keys == 4 ? 8 : mania_keys == 5 ? 4 : mania_keys == 6 ? 5 : 6;
-                if (input.pressed & INPUT_RIGHT)
-                    mania_keys = mania_keys == 4 ? 5 : mania_keys == 5 ? 6 : mania_keys == 6 ? 8 : 4;
                 if (input.pressed & INPUT_UP) mode_test_mode = OSU_MODE_TAIKO;
                 if (input.pressed & INPUT_DOWN) mode_test_mode = OSU_MODE_CATCH;
             } else if (mode_test_mode == OSU_MODE_TAIKO) {

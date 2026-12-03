@@ -49,12 +49,12 @@ int main(void)
     assert((frame.pressed & INPUT_UP) != 0);
     mock_pad.Buttons = 0;
     (void)psp_input_poll();
-    mock_pad.Buttons = PSP_CTRL_CIRCLE | PSP_CTRL_SQUARE | PSP_CTRL_TRIANGLE |
+    mock_pad.Buttons = PSP_CTRL_SELECT | PSP_CTRL_CIRCLE | PSP_CTRL_SQUARE | PSP_CTRL_TRIANGLE |
                        PSP_CTRL_LTRIGGER | PSP_CTRL_RTRIGGER | PSP_CTRL_LEFT;
     frame = psp_input_poll();
-    assert((frame.held & (INPUT_BACK | INPUT_SQUARE | INPUT_TRIANGLE |
+    assert((frame.held & (INPUT_SELECT | INPUT_BACK | INPUT_SQUARE | INPUT_TRIANGLE |
                           INPUT_LTRIGGER | INPUT_CLICK | INPUT_LEFT)) ==
-                         (INPUT_BACK | INPUT_SQUARE | INPUT_TRIANGLE |
+                         (INPUT_SELECT | INPUT_BACK | INPUT_SQUARE | INPUT_TRIANGLE |
                           INPUT_LTRIGGER | INPUT_CLICK | INPUT_LEFT));
     puts("PASS: analog pointer, face/shoulder/D-pad sampling, and R-click semantics.");
     return 0;

@@ -197,7 +197,7 @@ void psp_ui_mode_demo(const char *title, int mode, int mania_keys,
             draw_rect(left + i * width + 2, 94, width - 4, 91, color);
             draw_text(left + i * width + width / 2 - 2, 194, "X", 1, C_TEXT);
         }
-        draw_text(38, 76, "DJMAX-STYLE LANES - LEFT/RIGHT CHANGE KEYS", 1, C_MUTED);
+        draw_text(38, 76, "DJMAX LANES - SELECT CHANGES KEY COUNT", 1, C_MUTED);
     } else if (mode == OSU_MODE_TAIKO) {
         draw_rect(76, 101, 145, 78,
                   (taiko_hits & TAIKO_HIT_DON) ? 0xffe46a64u : C_PANEL2);
@@ -218,5 +218,5 @@ void psp_ui_mode_demo(const char *title, int mode, int mania_keys,
         draw_text(38, 111, "STANDARD OSU: LEFT STICK MOVE", 1, C_TEXT);
         draw_text(38, 143, "R TRIGGER CLICK", 1, C_ACCENT);
     }
-    draw_text(20, 246, "UP/DOWN MODE   LEFT/RIGHT KEYS   START BACK", 1, C_MUTED);
+    draw_text(20, 246, "UP/DOWN MODE   SELECT KEYS   START BACK", 1, C_MUTED);
 }

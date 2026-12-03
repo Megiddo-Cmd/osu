@@ -15,8 +15,8 @@
 
 - PSP GU initialization targets 480×272 with a 512-pixel framebuffer stride, two color buffers and a depth buffer in PSP VRAM.
 - UI uses filled rectangle primitives and a small 5×7 ASCII bitmap font for readable labels.
-- Controller sampling reports D-pad directions, full left-stick screen coordinates, and Cross/Circle/Start/L/R/Square/Triangle press edges; R held state remains available for standard osu! input.
-- `src/mode_input.c` translates Mania 4B/5B/6B/8B DJMAX-style lanes, PSP Taiko D-pad Left/Circle Don and L/R Kai, and Catch horizontal analog/D-pad movement. The mode-input page visualizes controls only; no mode gameplay or scoring is implemented.
+- Controller sampling reports D-pad directions, full left-stick screen coordinates, and Cross/Circle/Start/Select/L/R/Square/Triangle press edges; R held state remains available for standard osu! input.
+- `src/mode_input.c` translates Mania 4B/5B/6B/8B DJMAX-style lanes, PSP Taiko D-pad Left/Circle Don and L/R Kai, and Catch horizontal analog/D-pad movement. The mode-input page uses Up/Down for mode selection and Select for Mania key count, and visualizes controls only; no mode gameplay or scoring is implemented.
 - Main menu opens labelled placeholder pages; Start exits from the menu and returns from the mode-input page. Play is a display/input smoke-test page only.
 - A bounded `.osu` parser reads standard-mode metadata, audio filename, timing-point beat length, and up to 2048 circle objects; unsupported object types are counted and skipped.
 - An audio thread streams 16-bit stereo 44.1 kHz PCM WAV blocks and provides a sample-queue-derived playback clock; integration into gameplay remains pending.

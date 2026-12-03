@@ -12,7 +12,7 @@ The current screen is still a menu and input smoke test. Beatmap parsing and aud
 
 - Main menu: D-pad or left analog stick moves the selection; Cross confirms; Circle returns; Start exits.
 - Standard osu! input-test page: left analog stick moves the on-screen pointer over the full 480×272 range; R trigger emits `INPUT_CLICK` on press and remains set in `held` while held.
-- Mode-input prototype page: Up/Down switches between Mania, Taiko, and Catch; in Mania, Left/Right cycles 4B/5B/6B/8B. Mania follows DJMAX Portable-style lane ordering; Taiko maps D-pad Left/Circle to Don and L/R to Kai; Catch uses analog horizontal or D-pad Left/Right. These are input/layout demonstrations, not mode gameplay.
+- Mode-input prototype page: Up/Down switches between Mania, Taiko, and Catch; Select cycles Mania 4B/5B/6B/8B while Left/Right remain lane controls. Mania follows DJMAX Portable-style lane ordering; Taiko maps D-pad Left/Circle to Don and L/R to Kai; Catch uses analog horizontal or D-pad Left/Right. These are input/layout demonstrations, not mode gameplay.
 
 ## Lightweight `.osu` parser
 

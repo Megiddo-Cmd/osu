@@ -51,6 +51,7 @@ PspInputFrame psp_input_poll(void)
     if (pad.Buttons & PSP_CTRL_LTRIGGER) buttons |= INPUT_LTRIGGER;
     if (pad.Buttons & PSP_CTRL_SQUARE) buttons |= INPUT_SQUARE;
     if (pad.Buttons & PSP_CTRL_TRIANGLE) buttons |= INPUT_TRIANGLE;
+    if (pad.Buttons & PSP_CTRL_SELECT) buttons |= INPUT_SELECT;
 
     frame.held = dpad | buttons;
     frame.pressed = frame.held & ~previous_held;
