@@ -6,7 +6,7 @@
 |---|---|---|
 | Workspace/repository state | Passed | Existing project working tree used |
 | Source structure | Implemented | UI, input, parser, and audio split into dedicated modules |
-| Host parser fixture test | Passed | `./tests/run-host-tests.sh` parses four sample circles |
+| Host parser/input tests | Passed | `./tests/run-host-tests.sh` checks four sample circles and mocked analog/R-click behavior |
 | PSPDEV local setup | In progress | ARM64 host uses the official PSPDEV source bootstrap; no official Ubuntu ARM64 binary archive |
 | PSP compilation / EBOOT | Not run | Requires PSPDEV bootstrap completion; not reported as complete |
 | PPSSPP / PSP runtime test | Not run | No generated executable or emulator test |

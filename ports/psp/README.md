@@ -17,7 +17,7 @@ The current screen is still a menu and input smoke test. Beatmap parsing and aud
 
 `src/beatmap.c` parses the current sample's v14-style sections into a caller-owned fixed-size `Beatmap` object. It reads standard mode (Mode 0), title, artist, audio filename, CircleSize, OverallDifficulty, the first valid timing-point beat length, and up to 2048 hit circles. Lines are bounded to 511 characters. Unsupported slider/spinner/object types are skipped and counted. Non-standard modes and object overflow are rejected. No previous parser existed in this port before this module; the parser follows the existing `assets/maps/Example.osu` layout rather than wrapping the original C# parser.
 
-Run the host-side fixture test with:
+Run the host-side parser and controller tests with:
 
 ```sh
 ./tests/run-host-tests.sh

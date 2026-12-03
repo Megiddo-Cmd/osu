@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-BIN="$(mktemp "${TMPDIR:-/tmp}/osu-psp-test.XXXXXX")"
-trap 'rm -f "$BIN"' EXIT
+PARSER_BIN="$(mktemp "${TMPDIR:-/tmp}/osu-psp-parser.XXXXXX")"
+INPUT_BIN="$(mktemp "${TMPDIR:-/tmp}/osu-psp-input.XXXXXX")"
+trap 'rm -f "$PARSER_BIN" "$INPUT_BIN"' EXIT
 cc -std=c99 -Wall -Wextra -Werror -pedantic -O2 \
-  -o "$BIN" "$ROOT/tests/test_beatmap.c" "$ROOT/src/beatmap.c"
-"$BIN" "$ROOT/assets/maps/Example.osu"
+  -o "$PARSER_BIN" "$ROOT/tests/test_beatmap.c" "$ROOT/src/beatmap.c"
+"$PARSER_BIN" "$ROOT/assets/maps/Example.osu"
+cc -std=c99 -Wall -Wextra -Werror -pedantic -O2 -I"$ROOT/tests" -I"$ROOT/tests/stubs" \
+  -o "$INPUT_BIN" "$ROOT/tests/test_input.c" "$ROOT/src/psp_input.c"
+"$INPUT_BIN"
