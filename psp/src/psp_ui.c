@@ -16,7 +16,6 @@
 #define BUF_WIDTH 512
 #define VRAM_FRAME_0 ((void *)0x00000000)
 #define VRAM_FRAME_1 ((void *)0x00088000)
-#define VRAM_DEPTH   ((void *)0x00110000)
 #define PI 3.14159265358979323846
 
 #define C_BG       0xff111a24u
@@ -159,11 +158,11 @@ static unsigned int with_alpha(unsigned int color, float alpha)
 
 void psp_ui_init(void)
 {
+    sceDisplaySetMode(0, SCREEN_W, SCREEN_H);
     sceGuInit();
     sceGuStart(GU_DIRECT, gu_list);
     sceGuDrawBuffer(GU_PSM_8888, VRAM_FRAME_0, BUF_WIDTH);
     sceGuDispBuffer(SCREEN_W, SCREEN_H, VRAM_FRAME_1, BUF_WIDTH);
-    sceGuDepthBuffer(VRAM_DEPTH, BUF_WIDTH);
     sceGuOffset(2048 - SCREEN_W / 2, 2048 - SCREEN_H / 2);
     sceGuViewport(2048, 2048, SCREEN_W, SCREEN_H);
     sceGuScissor(0, 0, SCREEN_W, SCREEN_H);
@@ -174,7 +173,7 @@ void psp_ui_init(void)
     sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
     sceGuShadeModel(GU_SMOOTH);
     sceGuFinish();
-    sceGuSync(0, 0);
+    sceGuSync(GU_SYNC_FINISH, GU_SYNC_WHAT_DONE);
     sceDisplayWaitVblankStart();
     sceGuDisplay(GU_TRUE);
 }
@@ -183,7 +182,7 @@ void psp_ui_begin_frame(void)
 {
     sceGuStart(GU_DIRECT, gu_list);
     sceGuClearColor(C_BG);
-    sceGuClear(GU_COLOR_BUFFER_BIT | GU_DEPTH_BUFFER_BIT);
+    sceGuClear(GU_COLOR_BUFFER_BIT);
 }
 
 void psp_ui_render_gameplay(const Beatmap *beatmap, const uint8_t *judged,
@@ -264,7 +263,7 @@ void psp_ui_render_message(const char *line1, const char *line2)
 void psp_ui_end_frame(void)
 {
     sceGuFinish();
-    sceGuSync(0, 0);
+    sceGuSync(GU_SYNC_FINISH, GU_SYNC_WHAT_DONE);
     sceDisplayWaitVblankStart();
     sceGuSwapBuffers();
 }
