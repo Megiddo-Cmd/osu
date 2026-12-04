@@ -1,0 +1,28 @@
+osu file format v14
+
+[General]
+AudioFilename: sample.wav
+Mode: 0
+
+[Metadata]
+Title: PSP CIRCLE MVP
+Artist: osu community
+Creator: native port test
+Version: Circle timing test
+
+[Difficulty]
+HPDrainRate: 5
+CircleSize: 4
+OverallDifficulty: 5
+ApproachRate: 5
+
+[TimingPoints]
+0,500,4,2,0,80,1,0
+
+[HitObjects]
+128,136,1000,1,0,0:0:0:0:
+240,112,1500,1,0,0:0:0:0:
+352,136,2000,1,0,0:0:0:0:
+240,184,2500,1,0,0:0:0:0:
+128,240,3000,2,0,L|240:240,1,140
+352,240,3500,8,0,4000
